@@ -76,7 +76,9 @@ jobs:
       - name: Select the newest released Xcode
         run: |
           # Release builds must come from a released Xcode, never a beta.
-          xcode=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -viE 'beta|release_candidate' | sort -V | tail -1)
+          # Resolve aliases first: Xcode_27.3.app can be a link to a release candidate.
+          xcode=$(for app in /Applications/Xcode_*.app; do realpath "$app"; done |
+            grep -viE 'beta|release_candidate' | sort -uV | tail -1)
           if [ -z "$xcode" ]; then echo "::error::No released Xcode on this runner"; exit 1; fi
           sudo xcode-select --switch "$xcode/Contents/Developer"
           xcodebuild -version

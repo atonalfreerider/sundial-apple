@@ -44,7 +44,9 @@ jobs:
       - name: Select the newest released Xcode
         run: |
           # The phone may run a newer iOS than the image's default Xcode knows about.
-          xcode=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|release_candidate' | sort -V | tail -1)
+          # Resolve aliases first: Xcode_27.3.app can be a link to a release candidate.
+          xcode=$(for app in /Applications/Xcode_*.app; do realpath "$app"; done |
+            grep -viE 'beta|release_candidate' | sort -uV | tail -1)
           sudo xcode-select --switch "$xcode/Contents/Developer"
           xcodebuild -version
           command -v xcbeautify >/dev/null || brew install xcbeautify
