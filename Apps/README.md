@@ -126,6 +126,18 @@ iPhone, turn on Developer Mode, then trust the developer under Settings → Gene
 Management. A free account's signature lasts **7 days**; install again to renew it. It can have
 3 sideloaded apps at a time and register 10 app ids a week (the app and its widgets take two).
 
+Or from the command line, which downloads the newest build of `main` and installs it
+(`plumesign`, Impactor's command line, on the `PATH`; sign in once with
+`plumesign account login -u <email>`):
+
+```bash
+tools/sideload.sh
+```
+
+On Linux, Impactor's auto-refresh only renews the signature while the iPhone is plugged in. To
+have a build that does not need renewing every week, the account has to be in the Apple
+Developer Program: its development profiles last a year (see `docs/RELEASE.md`).
+
 The App Store screenshots come from `SundialUITests/ScreenshotTests` (the `Sundial` scheme's test
 action), which launches the app in its screenshot mode; CI runs it on an iPhone 17 Pro Max and
 an iPad Pro 13-inch simulator (see the test's header and `docs/RELEASE.md`). Locally:
