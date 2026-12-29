@@ -168,19 +168,34 @@ jobs:
 
           def create(variable, platform, preferred, pattern, required):
               """A fresh simulator of [preferred] (else the newest name matching [pattern]) on the
-              newest [platform] runtime; its UDID goes to $GITHUB_ENV as [variable]."""
+              newest [platform] runtime that supports it; its UDID goes to $GITHUB_ENV as [variable].
+
+              The image can carry a runtime for one device only (iOS 27.2 for the iPhone Duo beside
+              the ordinary iOS 27.2), so the newest version alone does not say which to use.
+              Runtimes no newer than the selected Xcode's SDK come first."""
               global failed
-              matching = [r for r in runtimes if (r.get("platform") or r["name"].split()[0]) == platform]
-              runtime = max(matching, key=lambda r: numbers(r["version"])) if matching else None
-              supported = (runtime.get("supportedDeviceTypes") or device_types) if runtime else []
-              names = sorted(t["name"] for t in supported)
-              name = preferred if preferred in names else next((n for n in reversed(names) if re.fullmatch(pattern, n)), None)
-              if runtime is None or name is None:
+              sdk = {"iOS": "iphonesimulator", "watchOS": "watchsimulator"}[platform]
+              sdk_version = numbers(subprocess.run(
+                  ["xcrun", "--sdk", sdk, "--show-sdk-version"], check=True, capture_output=True, text=True).stdout)[:2]
+              matching = sorted(
+                  (r for r in runtimes if (r.get("platform") or r["name"].split()[0]) == platform),
+                  key=lambda r: (numbers(r["version"])[:2] <= sdk_version, numbers(r["version"])), reverse=True)
+              chosen = None
+              for wanted in (re.escape(preferred), pattern):
+                  for runtime in matching:
+                      supported = runtime.get("supportedDeviceTypes") or device_types
+                      names = sorted((t["name"] for t in supported if re.fullmatch(wanted, t["name"])), key=numbers)
+                      if names:
+                          chosen = runtime, next(t["identifier"] for t in supported if t["name"] == names[-1]), names[-1]
+                          break
+                  if chosen:
+                      break
+              if chosen is None:
                   level = "error" if required else "warning"
-                  print(f"::{level}::No {preferred} simulator available on {runtime['name'] if runtime else platform}")
+                  print(f"::{level}::No {preferred} simulator available on any {platform} runtime")
                   failed = failed or required
                   return
-              identifier = next(t["identifier"] for t in supported if t["name"] == name)
+              runtime, identifier, name = chosen
               udid = simctl("create", f"Sundial store {name}", identifier, runtime["identifier"]).strip()
               print(f"{name}, {runtime['name']}: {udid}")
               with open(os.environ["GITHUB_ENV"], "a") as env:
