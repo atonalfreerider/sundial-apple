@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1C0FFEE5D1A11BA6E000001 /* WallpaperIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0FFEE5D1A11BA6E000002 /* WallpaperIntent.swift */; };
 		022A2E9E8689BA95A3D922B5 /* sundial_condensed.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D1510B46E6A2B7B8151DF5C8 /* sundial_condensed.ttf */; };
 		0B6A3F016A2AB6A8621A0001 /* earth_texture.png in Resources */ = {isa = PBXBuildFile; fileRef = 44CB5E24C139D1AC70383F04 /* earth_texture.png */; };
 		12020853BBE2B334D7B88AE8 /* InstrumentModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 124BE81163E7DB05AEEE3522 /* InstrumentModel.swift */; };
@@ -147,6 +148,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A1C0FFEE5D1A11BA6E000002 /* WallpaperIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperIntent.swift; sourceTree = "<group>"; };
 		08D1538E493CCB9EE58AAF76 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		0BC00E1452A219A8D53C1B23 /* ScreenshotScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotScene.swift; sourceTree = "<group>"; };
 		0C94E030E82EDB1373E53A9B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -282,6 +284,7 @@
 				76859C284D8EE284190B8715 /* ReportSheet.swift */,
 				B048900FBE96C599DCCC27CD /* SettingsPanel.swift */,
 				5889B2F9C9B4CA6D29D85A97 /* SundialApp.swift */,
+				A1C0FFEE5D1A11BA6E000002 /* WallpaperIntent.swift */,
 				519A3F048677C86D876C6C48 /* TuckMenu.swift */,
 			);
 			path = Sundial;
@@ -678,6 +681,7 @@
 				8FFE5E925773D2E281219C9B /* ScreenshotScene.swift in Sources */,
 				C04C978BB6774973DF0DFC14 /* SettingsPanel.swift in Sources */,
 				F75B6F09C72DADD1DA2CDFAD /* SundialApp.swift in Sources */,
+				A1C0FFEE5D1A11BA6E000001 /* WallpaperIntent.swift in Sources */,
 				25BEA7AF3A4C683194C659A0 /* SundialResources.swift in Sources */,
 				3AFA56D429CD1F582F43FF3D /* TuckMenu.swift in Sources */,
 			);

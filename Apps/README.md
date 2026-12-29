@@ -83,6 +83,10 @@ personal team (the command-line builds below turn signing off altogether).
   there. SwiftUI previews in the widget files are quicker for layout.
 - **Complications:** on the watch (or simulator), long-press the face → Edit → Complications →
   Sundial.
+- **Wallpaper:** iOS lets no app set it, but Shortcuts can. The app gives it the action **Get
+  Sundial Wallpaper** (solar or Earth view, at the screen's size). In Shortcuts, make a shortcut
+  with that action followed by **Set Wallpaper Photo** (Show Preview off), and give it a Time of
+  Day trigger that runs immediately.
 - **Calendars:** the simulator's Calendar app starts empty; add a few events there first. The
   access prompt appears when you choose to show calendars in the calendar menu. To see it again:
   `xcrun simctl privacy booted reset calendar com.metavirtuoso.sundial`.
