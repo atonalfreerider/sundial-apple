@@ -26,10 +26,10 @@ defaults:
 env:
   PROJECT: Apps/Sundial.xcodeproj
   DERIVED_DATA: build/DerivedData
-  # Pinned to the xcode-27 image's default Xcode, whose iOS and watchOS simulator runtimes come
-  # preinstalled (a newer Xcode on the image, often a beta, would download its runtimes on every
-  # run). Empty selects the image's default Xcode (/Applications/Xcode.app) too.
-  XCODE_VERSION: "27.0"
+  # Empty selects the xcode-27 image's default Xcode (/Applications/Xcode.app), whose iOS and
+  # watchOS simulator runtimes come preinstalled, and moves with the image. Set a version such as
+  # "27.2" to pin one; a newer Xcode than the default downloads its runtimes on every run.
+  XCODE_VERSION: ""
   MINIMUM_XCODE_MAJOR: "27"
   WATCH_BUNDLE_ID: com.metavirtuoso.sundial.watchkitapp
   # The moment every store screenshot shows: Friday 25 September 2026, 20:30 in Los Angeles.
@@ -47,7 +47,7 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-      - name: Select the pinned Xcode (the image's default)
+      - name: Select Xcode
         run: |
           python3 - > "$RUNNER_TEMP/xcode-path" <<'PY'
           import glob, os, plistlib, re, sys
